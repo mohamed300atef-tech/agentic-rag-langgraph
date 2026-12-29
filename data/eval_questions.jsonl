@@ -1,0 +1,32 @@
+{"q": "How can I run some work after the response has already been sent to the client?", "page": "background-tasks"}
+{"q": "My frontend on another domain gets blocked by the browser when calling my API. How do I allow it?", "page": "cors"}
+{"q": "How do I store user passwords securely and issue JWT access tokens?", "page": "security/oauth2-jwt"}
+{"q": "How can users upload a file to my endpoint?", "page": "request-files"}
+{"q": "How do I return a 404 error when an item doesn't exist?", "page": "handling-errors"}
+{"q": "How do I write automated tests for my API?", "page": "testing"}
+{"q": "How do I split a large app into multiple files with routers?", "page": "bigger-applications"}
+{"q": "How do I limit the length of a string query parameter or validate it with a regex?", "page": "query-params-str-validations"}
+{"q": "How do I make sure a numeric path parameter is greater than zero?", "page": "path-params-numeric-validations"}
+{"q": "How can I hide the password field so it is never returned in the response?", "page": "response-model"}
+{"q": "How do I add a timing header to every request using code that runs before and after each request?", "page": "middleware"}
+{"q": "How do I serve images and CSS files from a folder?", "page": "static-files"}
+{"q": "How do I read a value sent in a cookie?", "page": "cookie-params"}
+{"q": "How do I read a custom HTTP header like User-Agent?", "page": "header-params"}
+{"q": "How do I receive data from an HTML form instead of JSON?", "page": "request-forms"}
+{"q": "How do I set the status code to 201 Created for a create endpoint?", "page": "response-status-code"}
+{"q": "How do I convert a Pydantic model with datetimes into something JSON compatible to store it?", "page": "encoder"}
+{"q": "How do I partially update an item with PATCH, only changing the fields that were sent?", "page": "body-updates"}
+{"q": "How can I reuse shared logic like a database session or pagination parameters across endpoints?", "page": "dependencies/index"}
+{"q": "How do I open a resource for a request and close it when the request is done, using yield?", "page": "dependencies/dependencies-with-yield"}
+{"q": "Can I use a class instead of a function as a dependency?", "page": "dependencies/classes-as-dependencies"}
+{"q": "How do I apply a dependency to every endpoint in the whole application?", "page": "dependencies/global-dependencies"}
+{"q": "How do I get the currently logged-in user inside an endpoint?", "page": "security/get-current-user"}
+{"q": "How do I connect my app to a SQL database and create tables?", "page": "sql-databases"}
+{"q": "How do I add a description, tags and a version to the OpenAPI docs of my app?", "page": "metadata"}
+{"q": "How do I declare example request data that shows up in the docs?", "page": "schema-extra-example"}
+{"q": "How do I accept a JSON body with a list of nested objects inside?", "page": "body-nested-models"}
+{"q": "How do I add a title and constraints like max value to a field inside a Pydantic model?", "page": "body-fields"}
+{"q": "How do I run and debug my app from inside my editor with a breakpoint?", "page": "debugging"}
+{"q": "How do I use different models for input and output, like UserIn and UserOut?", "page": "extra-models"}
+{"q": "How do I mark an endpoint as deprecated in the docs?", "page": "path-operation-configuration"}
+{"q": "How do I declare an optional query parameter with a default value?", "page": "query-params"}
