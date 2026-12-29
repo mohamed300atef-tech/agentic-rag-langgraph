@@ -4,7 +4,7 @@
 ![LangGraph](https://img.shields.io/badge/LangGraph-1.2-1C3C3C)
 ![LangChain](https://img.shields.io/badge/LangChain-core%201.7-2E7D32)
 ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white)
-![Code](https://img.shields.io/badge/source-private-lightgrey)
+![License](https://img.shields.io/badge/license-MIT-green)
 
 A question-answering assistant over the **FastAPI documentation** that behaves like an agent, not a one-shot RAG pipeline. It **grades its own search results**, **rewrites the query** when they are off-topic, answers **only from retrieved passages with citations**, **checks its answer for grounding**, and **says "not found" instead of guessing**.
 
@@ -32,7 +32,7 @@ Hybrid search fuses **BM25** (exact keywords such as `BackgroundTasks`) with **T
 
 ![Retrieval evaluation](reports/retrieval_eval.png)
 
-Results are in [`reports/retrieval_eval.json`](reports/retrieval_eval.json). The retriever runs locally with no embedding API, so it's fast and free.
+Reproduce with `PYTHONPATH=src python -m agentic_rag.evaluate`, which writes [`reports/retrieval_eval.json`](reports/retrieval_eval.json). The retriever runs locally with no embedding API, so it's fast and free.
 
 ## Why the rewrite step matters (real retriever output)
 A user asks: *"My React app on another domain gets blocked when it calls my API"*. None of those words appear in the CORS page, so the first search misses it:
@@ -47,16 +47,40 @@ A plain RAG pipeline would answer from the first, irrelevant list. Here the grad
 
 Every response from the CLI/API includes a **trace** of the path the agent took (`retrieve → grade → rewrite → retrieve → grade → generate → grounded`). The answer wording depends on the LLM you connect.
 
+## Run it
+```bash
+pip install -r requirements.txt
+cp .env.example .env        # pick a provider: OpenAI, xAI Grok, or a local Ollama model (free)
+export $(cat .env | xargs)
+
+PYTHONPATH=src python -m agentic_rag.app "How do I run code after returning a response?"
+uvicorn agentic_rag.app:api --app-dir src      # POST /ask {"question": "..."}  → http://127.0.0.1:8000/docs
+pytest                                         # graph tests use a scripted fake LLM: no key, no network
+```
+
+## Tests
+The graph's control flow is tested with LangChain's `FakeListChatModel`, so each branch is checked deterministically:
+- relevant docs → answer with valid citation URLs → grounded,
+- nothing relevant → query rewritten → second retrieval → answer,
+- still nothing after 2 rewrites → honest "not found",
+- an answer that isn't supported by the context is flagged `grounded: false`.
+
+## Project structure
+```
+src/agentic_rag/corpus.py      download docs, split by section, keep a citable URL per chunk
+src/agentic_rag/retriever.py   BM25 + TF-IDF + Reciprocal Rank Fusion
+src/agentic_rag/graph.py       LangGraph state machine (retrieve, grade, rewrite, generate, grounding)
+src/agentic_rag/evaluate.py    retrieval metrics on data/eval_questions.jsonl
+src/agentic_rag/app.py         CLI + FastAPI /ask endpoint
+```
+
 ## Next steps
 - Add dense embeddings as a third retriever in the fusion.
 - Measure answer faithfulness on the question set with an LLM judge (e.g. RAGAS).
 - Stream the trace to a small chat UI.
 
 ## Data
-[FastAPI tutorial docs](https://github.com/fastapi/fastapi/tree/master/docs/en/docs/tutorial) (MIT license).
-
-## Source code
-The source code is kept private. I'm happy to walk through the implementation, design decisions and results in an interview: [LinkedIn](https://www.linkedin.com/in/mohamed-atef-elsayed) · [Email](mailto:mohamed300atef@gmail.com)
+[FastAPI tutorial docs](https://github.com/fastapi/fastapi/tree/master/docs/en/docs/tutorial) (MIT license), downloaded on first run.
 
 ## Author
 **Mohamed Atef Elsayed**, AI Engineer · ML Engineer · Data Scientist
