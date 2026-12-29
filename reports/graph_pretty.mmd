@@ -1,0 +1,13 @@
+flowchart LR
+    Q([Question]) --> R[Retrieve<br/>hybrid BM25 + TF-IDF]
+    R --> G{Grade<br/>relevant?}
+    G -- yes --> A[Generate answer<br/>with citations]
+    G -- "no, retries left" --> W[Rewrite query]
+    W --> R
+    G -- "no, out of retries" --> N([Honest: not found])
+    A --> C{Grounded<br/>check}
+    C --> E([Answer + sources])
+    classDef llm fill:#e9e5ff,stroke:#6d5dfc,color:#1b1640
+    classDef io fill:#ffffff,stroke:#9aa4b5,color:#1b1640
+    class G,A,W,C llm
+    class Q,E,N io
